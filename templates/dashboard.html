@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Financial dashboard</h1><p>Statistics below are calculated live from the student spending dataset. Use the filters to focus on a group.</p></div>
+<div class="card" style="margin-bottom:1.15rem"><div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+  {% for col, info in filters.items() %}
+  <div class="field"><label for="f-{{ col }}">{{ info.label }}</label>
+    <select id="f-{{ col }}" data-filter="{{ col }}"><option value="">All</option>{% for v in info['values'] %}<option>{{ v }}</option>{% endfor %}</select></div>
+  {% endfor %}
+  <button class="btn btn-ghost" id="reset-filters" type="button">Reset filters</button>
+</div></div>
+<div id="empty" class="alert warn" hidden></div>
+<div id="content">
+  <div class="grid g3" id="kpis"></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Spending distribution</h3><div class="chart-box"><canvas id="c-dist"></canvas></div></div>
+    <div class="card"><h3>Average spending by category</h3><div class="chart-box"><canvas id="c-avg"></canvas></div></div>
+    <div class="card"><h3>Income vs expenses (each dot is a student)</h3><div class="chart-box"><canvas id="c-scatter"></canvas></div><p class="small muted mb0 mt" id="corr"></p></div>
+    <div class="card"><h3>Income bands vs average expenses</h3><div class="chart-box"><canvas id="c-bands"></canvas></div></div>
+  </div>
+  <div class="grid g-main mt">
+    <div class="card"><h3>Important financial insights</h3><ul class="insights" id="insights"></ul></div>
+    <div class="card"><h3>AI summary</h3><p class="small muted">Gemini rewrites the computed insights into a short summary. It cannot add numbers of its own.</p>
+      <button class="btn btn-primary" id="summary-btn">Generate AI summary</button><div class="mt" id="summary-out"></div></div>
+  </div>
+  <p class="small muted mt" id="note"></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

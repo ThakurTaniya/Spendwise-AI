@@ -1,0 +1,12 @@
+.env
+.secret_key
+venv/
+__pycache__/
+*.pyc
+uploads/*
+!uploads/.gitkeep
+chroma_db/*
+!chroma_db/.gitkeep
+instance/*
+!instance/.gitkeep
+.pytest_cache/

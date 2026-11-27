@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<div class="page-head"><h1>SpendWise AI Assistant</h1><p>Ask about budgeting, saving and spending habits. Add your numbers and PDFs on the right for personalised, source-backed answers.</p></div>
+{% if not gemini_ready %}<div class="alert warn"><strong>Gemini API key not set</strong>Create a <code>.env</code> file with <code>GOOGLE_API_KEY=...</code> (see README), then restart the app. The rest of the site works without it.</div>{% endif %}
+<div class="assistant-wrap">
+  <section class="card chat" aria-label="Chat">
+    <div class="chat-head"><span class="brand-mark" style="width:36px;height:36px">{{ icon('chat') }}</span>
+      <div><strong>SpendWise AI Assistant</strong><div class="muted small">Gemini · LangChain · RAG</div></div>
+      <span style="flex:1"></span><button class="btn btn-ghost btn-sm" id="clear-btn" type="button">Clear chat</button></div>
+    <div class="chat-body" id="chat-body" aria-live="polite"></div>
+    <div class="suggest">
+      {% for q in ['How can I save money as a college student?','How do I create a monthly budget?','How can I reduce food expenses?','What is the difference between saving and investing?','Explain my spending habits'] %}
+      <button class="chip" type="button" data-suggest="{{ q }}">{{ q }}</button>{% endfor %}
+    </div>
+    <div class="chat-input">
+      <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Type your question… (Enter to send, Shift+Enter for a new line)" aria-label="Message"></textarea>
+      <button class="btn btn-primary" id="send-btn" type="button" aria-label="Send">{{ icon('send') }}</button>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="tabs"><button class="on" data-tab="profile" type="button">My numbers</button><button data-tab="docs" type="button">Documents</button></div>
+    <div data-panel="profile">
+      <p class="small muted">Optional. These numbers are sent with your messages so the assistant can give tailored advice. Amounts in {{ currency }}.</p>
+      <div class="field"><label for="pf-income">Monthly income</label><input id="pf-income" type="number" min="0" step="any" placeholder="e.g. 15000"></div>
+      <div class="field mt"><label for="pf-actual">Actual monthly expenses</label><input id="pf-actual" type="number" min="0" step="any" placeholder="What you really spend"></div>
+      <div class="field mt"><label for="pf-predicted">Predicted expenses (ML)</label><input id="pf-predicted" type="number" min="0" step="any" value="{{ last_prediction.amount if last_prediction else '' }}" placeholder="From the Prediction page">
+        <span class="hint">{% if last_prediction %}Filled from your last prediction ({{ last_prediction.model }}, reliability: {{ last_prediction.reliability }}).{% else %}Make a prediction first to fill this automatically.{% endif %}</span></div>
+      <div class="field mt"><label for="pf-goal">Savings goal per month</label><input id="pf-goal" type="number" min="0" step="any" placeholder="e.g. 2000"></div>
+    </div>
+    <div data-panel="docs" hidden>
+      <label class="check"><input type="checkbox" id="use-docs" checked> Use my uploaded documents when answering</label>
+      <div class="drop mt" id="drop" tabindex="0" role="button" aria-label="Upload PDF documents">
+        {{ icon('file') }}<div><strong>Click or drop PDFs here</strong></div><div class="small">Text PDFs only · max {{ max_mb }} MB each · multiple files allowed</div></div>
+      <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+      <div id="upload-status" class="mt"></div>
+      <h3 class="mt">Your documents</h3><div id="doc-list"></div>
+      <p class="small muted mt">Scanned (image-only) PDFs need OCR first; the app will tell you if a file has no readable text.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>{% endblock %}

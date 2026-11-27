@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Expense Prediction{% endblock %}
+{% block content %}
+{% set best = perf.metrics | selectattr('model', 'equalto', perf.best_model) | first %}
+<div class="page-head"><h1>Expense prediction</h1><p>Enter a student profile. The saved {{ perf.best_model }} model (selected by the highest test R², as in the notebook) applies the same encoding used in training.</p></div>
+{% if perf.reliability == 'low' %}
+<div class="alert warn"><strong>Read this first: the model has low reliability</strong>
+  On unseen test data every model scored an R² of {{ '%.3f' | format(best.R2) }} or lower, i.e. no better than guessing the dataset average for everyone.
+  The dataset's inputs (age, income, aid, major, etc.) simply do not explain total expenses. The tool works correctly, but treat its output as a rough reference. See <a href="{{ url_for('model_performance') }}">Model Performance</a>.</div>
+{% endif %}
+<div class="grid g-main">
+  <form class="card" id="predict-form" novalidate>
+    <h3>Student profile</h3>
+    <div class="form-grid">
+      <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" step="1" value="20" required>
+        <span class="hint">Training range: {{ options.input_ranges.age[0]|int }}–{{ options.input_ranges.age[1]|int }}</span><span class="err"></span></div>
+      {% for col, label in [('gender','Gender'),('year_in_school','Year in school'),('major','Major'),('preferred_payment_method','Preferred payment method')] %}
+      <div class="field"><label for="{{ col }}">{{ label }}</label><select id="{{ col }}" name="{{ col }}" required>
+        {% for v in options.categories[col] %}<option>{{ v }}</option>{% endfor %}</select><span class="err"></span></div>
+      {% endfor %}
+      <div class="field"><label for="monthly_income">Monthly income ({{ currency }})</label><input id="monthly_income" name="monthly_income" type="number" min="0" step="any" value="1000" required>
+        <span class="hint">Training range: {{ options.input_ranges.monthly_income[0]|int }}–{{ options.input_ranges.monthly_income[1]|int }}</span><span class="err"></span></div>
+      <div class="field"><label for="financial_aid">Financial aid ({{ currency }})</label><input id="financial_aid" name="financial_aid" type="number" min="0" step="any" value="500" required>
+        <span class="hint">Training range: {{ options.input_ranges.financial_aid[0]|int }}–{{ options.input_ranges.financial_aid[1]|int }}</span><span class="err"></span></div>
+    </div>
+    <button class="btn btn-primary mt" type="submit">Predict expenses</button>
+    <p class="small muted mt mb0">Only these seven inputs are used — the same 14 encoded features the final model was trained on. Expense categories are never inputs, because they add up to the answer.</p>
+  </form>
+  <div class="card" id="predict-result"><h3>Result</h3><p class="muted">Your prediction will appear here.</p></div>
+</div>
+<script>window.__PERF_R2 = {{ r2_map | tojson }};</script>
+{% endblock %}

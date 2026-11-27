@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero fade-in">
+  <span class="pill" style="background:rgba(255,255,255,.18);color:#fff">Machine Learning · Generative AI · RAG</span>
+  <h1 class="mt">Understand your spending. Plan your money. Ask your AI.</h1>
+  <p>SpendWise AI is an intelligent financial analysis platform for students. It studies real student spending data, estimates expenses with regression models, builds personalised budgets, and answers questions with Google Gemini — grounded in your own PDF notes through Retrieval-Augmented Generation.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Explore dashboard</a>
+    <a class="btn btn-ghost" href="{{ url_for('assistant_page') }}">Meet the AI assistant</a>
+  </div>
+</section>
+
+<section class="grid g2 mt">
+  <div class="card"><h3>Why student money management matters</h3>
+    <p class="muted mb0">Students juggle tuition, housing, food and technology on limited, irregular income. Small unplanned expenses build up into stress or debt. Learning to budget early builds habits that last a lifetime — and data can show where the money actually goes.</p></div>
+  <div class="card"><h3>Project objectives</h3>
+    <ul class="insights">
+      <li>Analyse a student spending dataset and surface clear insights.</li>
+      <li>Compare four regression models and report honest evaluation metrics.</li>
+      <li>Give personalised, calculation-backed budgets and savings plans.</li>
+      <li>Provide a Gemini-powered assistant that can cite uploaded documents.</li>
+    </ul></div>
+</section>
+
+<h2 class="mt">Key features</h2>
+<section class="grid g3">
+  {% for ico, title, text, link, ep in [
+   ('dash','Financial dashboard','Live statistics and Chart.js visuals computed from the dataset, with filters.','Open dashboard','dashboard'),
+   ('predict','Expense prediction','Linear, Tree, Forest and Gradient Boosting models with transparent MAE, MSE, RMSE and R².','Try prediction','prediction'),
+   ('chart','Spending analytics','Category breakdowns by major, year, gender and payment method.','View analytics','analytics_page'),
+   ('chat','AI assistant','Gemini + LangChain chat that knows your numbers and cites your documents.','Ask a question','assistant_page'),
+   ('wallet','Budget generator','Backend-calculated category budgets with a plain-language AI explanation and export.','Build a budget','budget_page'),
+   ('cpu','Model performance','Model comparison, permutation importance and a clear note on model limits.','See metrics','model_performance')] %}
+  <a class="card feature hover" href="{{ url_for(ep) }}" style="color:inherit;text-decoration:none">
+    <div class="ico">{{ icon(ico) }}</div><h3>{{ title }}</h3><p class="muted small">{{ text }}</p><span class="small" style="color:var(--primary);font-weight:700">{{ link }} →</span></a>
+  {% endfor %}
+</section>
+
+<section class="grid g-main mt">
+  <div class="card"><h3>{{ icon('chat') }} Your AI assistant</h3>
+    <p>The SpendWise AI Assistant combines four sources: general financial knowledge from Gemini, excerpts retrieved from PDFs you upload, statistics computed from the dataset, and your own numbers including the ML expense estimate. Arithmetic is done by Python, not by the language model, and the assistant says so when information is missing.</p>
+    <a class="btn btn-primary" href="{{ url_for('assistant_page') }}">Open assistant</a></div>
+  <div class="card"><h3>Technology overview</h3>
+    <div class="tech"><span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>Google Gemini</span><span>LangChain</span><span>ChromaDB</span><span>Embeddings</span><span>PyMuPDF</span><span>SQLite</span><span>Chart.js</span></div></div>
+</section>
+{% endblock %}

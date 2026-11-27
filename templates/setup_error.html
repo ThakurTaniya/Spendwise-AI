@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Notice{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:3rem auto">
+  <h2>Something needs attention</h2>
+  <div class="alert warn">{{ message }}</div>
+  <p class="muted small">If this mentions the models, run <code>python train_model.py</code> in the project folder, then reload this page.</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Back to home</a>
+</div>
+{% endblock %}

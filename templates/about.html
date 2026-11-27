@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-head"><h1>About SpendWise AI</h1><p>An intelligent financial analysis and management platform for students, combining Machine Learning, Generative AI and Retrieval-Augmented Generation in one web application.</p></div>
+<div class="grid g2">
+  <div class="card"><h3>Problem statement</h3><p class="mb0">Students often do not know where their money goes. Spreadsheets are tedious and generic advice ignores personal circumstances. We need a tool that learns from real spending data, estimates expenses, and gives personalised, trustworthy guidance.</p></div>
+  <div class="card"><h3>Objectives</h3><ul class="insights"><li>Analyse student spending patterns from data.</li><li>Predict total expenses with regression models and report honest metrics.</li><li>Generate budgets whose numbers are computed, not guessed.</li><li>Answer questions with Gemini, grounded in user documents via RAG.</li></ul></div>
+  <div class="card"><h3>Machine Learning methodology</h3><ol class="steps">
+    <li><span>Load the dataset and add <code>total_expenses</code>, the sum of the 10 expense categories.</span></li>
+    <li><span>One-hot encode gender, year, major and payment method (<code>drop_first=True</code>).</span></li>
+    <li><span>Remove the 10 expense columns from the inputs, since they add up to the target (data leakage).</span></li>
+    <li><span>Split 80/20 and train Linear Regression, Decision Tree, Random Forest and Gradient Boosting.</span></li>
+    <li><span>Evaluate with MAE, MSE, RMSE and R²; pick the highest R². Result: no model beats the average, so predictions are rough references.</span></li></ol></div>
+  <div class="card"><h3>Generative AI methodology</h3><ul class="insights">
+    <li>Gemini is called only from the Flask backend through LangChain; the API key stays in <code>.env</code>.</li>
+    <li>Prompts separate <em>actual</em> expenses, <em>predicted</em> expenses, <em>dataset</em> averages and <em>suggested</em> budgets.</li>
+    <li>All arithmetic is done in Python (Pandas); the model only explains the computed results.</li>
+    <li>Conversation history is stored in SQLite so follow-up questions work.</li></ul></div>
+</div>
+<div class="card mt"><h3>RAG architecture</h3>
+  <ol class="steps">
+    <li><span><strong>Upload</strong> PDFs (validated: extension, %PDF header, size).</span></li>
+    <li><span><strong>Extract</strong> text page by page with PyMuPDF; scanned PDFs are detected and reported (OCR needed).</span></li>
+    <li><span><strong>Chunk</strong> with a recursive splitter ({{ cfg.CHUNK_SIZE }} characters, {{ cfg.CHUNK_OVERLAP }} overlap), keeping page numbers.</span></li>
+    <li><span><strong>Embed</strong> chunks with Gemini embeddings ({{ cfg.GEMINI_EMBEDDING_MODEL }}).</span></li>
+    <li><span><strong>Store</strong> vectors + metadata (document, page, chunk id, upload time) in persistent ChromaDB.</span></li>
+    <li><span><strong>Retrieve</strong> the top {{ cfg.RAG_TOP_K }} semantically closest chunks for each question (follow-ups are rewritten first).</span></li>
+    <li><span><strong>Generate</strong> an answer with Gemini from the retrieved excerpts and the student's computed numbers.</span></li>
+    <li><span><strong>Cite</strong> sources: only excerpts actually used are marked as cited; if nothing relevant is retrieved the app says so.</span></li></ol></div>
+<div class="grid g2 mt">
+  <div class="card"><h3>Technologies used</h3><div class="tech"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Joblib</span><span>Google Gemini</span><span>LangChain</span><span>ChromaDB</span><span>PyMuPDF</span><span>SQLite</span><span>Chart.js</span><span>HTML/CSS/JS</span></div></div>
+  <div class="card"><h3>Expected benefits</h3><ul class="insights"><li>Clearer picture of student spending.</li><li>Budgets and savings plans that add up.</li><li>Answers that point to the user's own reference material.</li></ul></div>
+  <div class="card"><h3>Limitations (please read)</h3><ul class="insights">
+    <li>The dataset appears synthetic, and its inputs do not predict total expenses (R² ≤ 0).</li>
+    <li>The dataset does not state its currency or time period; the {{ currency }} symbol is a display choice, not a conversion.</li>
+    <li>Scanned PDFs are not OCR'd.</li>
+    <li>AI answers can be wrong; this app gives educational guidance, not professional advice.</li></ul></div>
+  <div class="card"><h3>Future scope</h3><ul class="insights"><li>Collect real, labelled student data with useful predictors.</li><li>Add OCR for scanned documents.</li><li>User accounts and long-term expense tracking.</li><li>Time-series forecasting of monthly spending.</li></ul></div>
+</div>
+{% endblock %}

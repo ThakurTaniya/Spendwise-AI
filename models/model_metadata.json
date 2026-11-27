@@ -1,0 +1,368 @@
+{
+  "trained_at": "2026-11-26T10:01:48+00:00",
+  "sklearn_version": "1.9.1",
+  "n_rows": 1000,
+  "n_train": 800,
+  "n_test": 200,
+  "test_size": 0.2,
+  "random_state": 42,
+  "target": "total_expenses",
+  "target_definition": "Sum of: tuition, housing, food, transportation, books_supplies, entertainment, personal_care, technology, health_wellness, miscellaneous",
+  "feature_columns": [
+    "age",
+    "monthly_income",
+    "financial_aid",
+    "gender_Male",
+    "gender_Non-binary",
+    "year_in_school_Junior",
+    "year_in_school_Senior",
+    "year_in_school_Sophomore",
+    "major_Computer Science",
+    "major_Economics",
+    "major_Engineering",
+    "major_Psychology",
+    "preferred_payment_method_Credit/Debit Card",
+    "preferred_payment_method_Mobile Payment App"
+  ],
+  "excluded_to_avoid_leakage": [
+    "tuition",
+    "housing",
+    "food",
+    "transportation",
+    "books_supplies",
+    "entertainment",
+    "personal_care",
+    "technology",
+    "health_wellness",
+    "miscellaneous"
+  ],
+  "numeric_features": [
+    "age",
+    "monthly_income",
+    "financial_aid"
+  ],
+  "categories": {
+    "gender": [
+      "Female",
+      "Male",
+      "Non-binary"
+    ],
+    "year_in_school": [
+      "Freshman",
+      "Junior",
+      "Senior",
+      "Sophomore"
+    ],
+    "major": [
+      "Biology",
+      "Computer Science",
+      "Economics",
+      "Engineering",
+      "Psychology"
+    ],
+    "preferred_payment_method": [
+      "Cash",
+      "Credit/Debit Card",
+      "Mobile Payment App"
+    ]
+  },
+  "baseline_categories": {
+    "gender": "Female",
+    "year_in_school": "Freshman",
+    "major": "Biology",
+    "preferred_payment_method": "Cash"
+  },
+  "input_ranges": {
+    "age": [
+      18.0,
+      25.0
+    ],
+    "monthly_income": [
+      501.0,
+      1500.0
+    ],
+    "financial_aid": [
+      0.0,
+      1000.0
+    ]
+  },
+  "target_stats": {
+    "mean": 6315.478,
+    "min": 4453.0,
+    "max": 8266.0,
+    "std": 885.8907618651174
+  },
+  "metrics": [
+    {
+      "model": "Linear Regression",
+      "MAE": 765.0218271194244,
+      "MSE": 794708.0195947853,
+      "RMSE": 891.4639754890745,
+      "R2": -0.03169156065408618
+    },
+    {
+      "model": "Decision Tree",
+      "MAE": 976.885,
+      "MSE": 1455347.435,
+      "RMSE": 1206.3778160261404,
+      "R2": -0.8893349878042727
+    },
+    {
+      "model": "Random Forest",
+      "MAE": 754.092,
+      "MSE": 812671.0201269999,
+      "RMSE": 901.4826787725874,
+      "R2": -0.05501116432759656
+    },
+    {
+      "model": "Gradient Boosting",
+      "MAE": 768.8880423447114,
+      "MSE": 830462.5146939696,
+      "RMSE": 911.2971604772889,
+      "R2": -0.07810811860965461
+    }
+  ],
+  "baseline": {
+    "name": "Predict training mean (reference only)",
+    "MAE": 760.6713875000002,
+    "MSE": 772351.9619265625,
+    "RMSE": 878.8355716097082,
+    "R2": -0.0026688813088320273
+  },
+  "best_model": "Linear Regression",
+  "selection_rule": "Highest R2 on the test set (same rule as the notebook)",
+  "permutation_importance": {
+    "Linear Regression": [
+      {
+        "feature": "gender_Male",
+        "importance": 0.007356756587551727
+      },
+      {
+        "feature": "age",
+        "importance": 0.004234945607546248
+      },
+      {
+        "feature": "major_Psychology",
+        "importance": 0.0035156320484270864
+      },
+      {
+        "feature": "major_Computer Science",
+        "importance": 0.002841586091921555
+      },
+      {
+        "feature": "preferred_payment_method_Credit/Debit Card",
+        "importance": 0.002438134949951065
+      },
+      {
+        "feature": "year_in_school_Sophomore",
+        "importance": 0.0021485829709392947
+      },
+      {
+        "feature": "year_in_school_Senior",
+        "importance": 0.0019408505623768502
+      },
+      {
+        "feature": "financial_aid",
+        "importance": 0.0006888582880053562
+      },
+      {
+        "feature": "major_Economics",
+        "importance": 0.0004402730647968589
+      },
+      {
+        "feature": "monthly_income",
+        "importance": -0.0002523344776772962
+      },
+      {
+        "feature": "year_in_school_Junior",
+        "importance": -0.0006848721861006934
+      },
+      {
+        "feature": "major_Engineering",
+        "importance": -0.005971398155916963
+      },
+      {
+        "feature": "gender_Non-binary",
+        "importance": -0.008414413108719442
+      },
+      {
+        "feature": "preferred_payment_method_Mobile Payment App",
+        "importance": -0.01404544481962674
+      }
+    ],
+    "Decision Tree": [
+      {
+        "feature": "financial_aid",
+        "importance": 0.25883312659245916
+      },
+      {
+        "feature": "preferred_payment_method_Mobile Payment App",
+        "importance": 0.16498961316235078
+      },
+      {
+        "feature": "gender_Non-binary",
+        "importance": 0.14096239920176784
+      },
+      {
+        "feature": "preferred_payment_method_Credit/Debit Card",
+        "importance": 0.13288919691788492
+      },
+      {
+        "feature": "major_Economics",
+        "importance": 0.09808833351945727
+      },
+      {
+        "feature": "gender_Male",
+        "importance": 0.07507925461943991
+      },
+      {
+        "feature": "year_in_school_Senior",
+        "importance": 0.04773822355563277
+      },
+      {
+        "feature": "major_Computer Science",
+        "importance": 0.04081443117022674
+      },
+      {
+        "feature": "year_in_school_Junior",
+        "importance": 0.038295727107015606
+      },
+      {
+        "feature": "year_in_school_Sophomore",
+        "importance": 0.030350071873927888
+      },
+      {
+        "feature": "major_Engineering",
+        "importance": -0.0006311676499300533
+      },
+      {
+        "feature": "monthly_income",
+        "importance": -0.007683879285672224
+      },
+      {
+        "feature": "age",
+        "importance": -0.021079816326336154
+      },
+      {
+        "feature": "major_Psychology",
+        "importance": -0.10479574159126655
+      }
+    ],
+    "Random Forest": [
+      {
+        "feature": "monthly_income",
+        "importance": 0.03790616422314019
+      },
+      {
+        "feature": "preferred_payment_method_Mobile Payment App",
+        "importance": 0.021372136757934878
+      },
+      {
+        "feature": "financial_aid",
+        "importance": 0.014488849462732989
+      },
+      {
+        "feature": "age",
+        "importance": 0.011998977153829337
+      },
+      {
+        "feature": "year_in_school_Senior",
+        "importance": 0.010703849877002791
+      },
+      {
+        "feature": "preferred_payment_method_Credit/Debit Card",
+        "importance": 0.007258736437187441
+      },
+      {
+        "feature": "major_Computer Science",
+        "importance": 0.007102602463314911
+      },
+      {
+        "feature": "gender_Non-binary",
+        "importance": 0.003558750267851929
+      },
+      {
+        "feature": "gender_Male",
+        "importance": 0.0024083364945444385
+      },
+      {
+        "feature": "major_Engineering",
+        "importance": 0.0010677400788364545
+      },
+      {
+        "feature": "year_in_school_Sophomore",
+        "importance": 0.0003944994112543121
+      },
+      {
+        "feature": "major_Economics",
+        "importance": 0.00021891856538192034
+      },
+      {
+        "feature": "major_Psychology",
+        "importance": -0.003180569380035325
+      },
+      {
+        "feature": "year_in_school_Junior",
+        "importance": -0.004609440377218088
+      }
+    ],
+    "Gradient Boosting": [
+      {
+        "feature": "monthly_income",
+        "importance": 0.027986442641118537
+      },
+      {
+        "feature": "major_Computer Science",
+        "importance": 0.022460632051137464
+      },
+      {
+        "feature": "age",
+        "importance": 0.013632659310017402
+      },
+      {
+        "feature": "gender_Male",
+        "importance": 0.012939250700505967
+      },
+      {
+        "feature": "major_Engineering",
+        "importance": 0.0034807505392543403
+      },
+      {
+        "feature": "preferred_payment_method_Credit/Debit Card",
+        "importance": 0.0011420009049964764
+      },
+      {
+        "feature": "gender_Non-binary",
+        "importance": 0.0006072058626230836
+      },
+      {
+        "feature": "major_Economics",
+        "importance": 0.00031100688384144703
+      },
+      {
+        "feature": "year_in_school_Senior",
+        "importance": -0.00014412232617417865
+      },
+      {
+        "feature": "year_in_school_Junior",
+        "importance": -0.0032568337165815196
+      },
+      {
+        "feature": "year_in_school_Sophomore",
+        "importance": -0.0039361263368955955
+      },
+      {
+        "feature": "preferred_payment_method_Mobile Payment App",
+        "importance": -0.007166049645054295
+      },
+      {
+        "feature": "financial_aid",
+        "importance": -0.014452284488257482
+      },
+      {
+        "feature": "major_Psychology",
+        "importance": -0.018077007324499527
+      }
+    ]
+  }
+}

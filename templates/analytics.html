@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Spending Analytics{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Spending analytics</h1><p>Compare how different groups of students spend across categories. All values come from the dataset.</p></div>
+<div class="card" style="margin-bottom:1.15rem"><div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+  <div class="field"><label for="group-by">Compare by</label><select id="group-by">
+    {% for col, info in filters.items() %}<option value="{{ col }}" {{ 'selected' if col == 'major' }}>{{ info.label }}</option>{% endfor %}</select></div>
+  {% for col, info in filters.items() %}
+  <div class="field"><label for="f-{{ col }}">Filter: {{ info.label }}</label>
+    <select id="f-{{ col }}" data-filter="{{ col }}"><option value="">All</option>{% for v in info['values'] %}<option>{{ v }}</option>{% endfor %}</select></div>
+  {% endfor %}
+  <button class="btn btn-ghost" id="reset-filters" type="button">Reset filters</button>
+</div></div>
+<div id="empty" class="alert warn" hidden></div>
+<div id="content">
+  <div class="grid g2">
+    <div class="card span2"><h3>Category spending by group (stacked averages)</h3><div class="chart-box tall"><canvas id="a-stack"></canvas></div></div>
+    <div class="card"><h3>Income vs total expenses by group</h3><div class="chart-box"><canvas id="a-total"></canvas></div></div>
+    <div class="card"><h3>Categories ranked by mean spend</h3><div class="chart-box"><canvas id="a-rank"></canvas></div></div>
+    <div class="card"><h3>Highest-spending categories</h3><ul class="insights" id="highest"></ul></div>
+    <div class="card"><h3>Lowest-spending categories</h3><ul class="insights" id="lowest"></ul></div>
+    <div class="card span2"><h3>Income bands vs expenses</h3><div class="chart-box"><canvas id="a-bands"></canvas></div></div>
+    <div class="card span2"><h3>Category statistics</h3><div class="table-wrap"><table><thead><tr><th>Category</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Min</th><th class="num">Max</th><th class="num">Std dev</th></tr></thead><tbody id="stats-body"></tbody></table></div></div>
+    <div class="card span2"><h3>Dataset-based insights</h3><ul class="insights" id="insights"></ul></div>
+  </div>
+  <p class="small muted mt" id="note"></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

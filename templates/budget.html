@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Budget Generator{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Personalised budget generator</h1><p>Enter your income and savings target. The category amounts are calculated by the app using the spending proportions in the student dataset; Gemini then explains the result in plain language.</p></div>
+<form class="card" id="budget-form" novalidate>
+  <div class="form-grid">
+    <div class="field"><label for="monthly_income">Monthly income ({{ currency }})</label><input id="monthly_income" name="monthly_income" type="number" min="1" step="any" placeholder="e.g. 15000" required><span class="err"></span></div>
+    <div class="field"><label for="savings_target">Monthly savings target ({{ currency }})</label><input id="savings_target" name="savings_target" type="number" min="0" step="any" placeholder="e.g. 2000" required><span class="err"></span></div>
+    <div class="field"><label for="expected_expenses">Expected monthly expenses ({{ currency }}) — optional</label><input id="expected_expenses" name="expected_expenses" type="number" min="0" step="any" placeholder="Leave blank to budget from income − savings"><span class="err"></span>
+      {% if last_prediction %}<button type="button" class="btn btn-ghost btn-sm" id="use-predicted" data-amount="{{ last_prediction.amount }}" style="align-self:flex-start">Use my ML prediction ({{ last_prediction.amount|round|int }}, {{ last_prediction.reliability }} reliability)</button>{% endif %}</div>
+    <div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" name="include_tuition"> Include tuition (tick only if you pay it monthly)</label></div>
+    <div class="field"><label>Spending preferences — protect these categories</label><div class="chips">
+      {% for c in cats %}<label class="chip"><input type="checkbox" name="prioritize" value="{{ c.key }}">{{ c.label }}</label>{% endfor %}</div></div>
+    <div class="field"><label>Spending preferences — spend less on these</label><div class="chips">
+      {% for c in cats %}<label class="chip"><input type="checkbox" name="reduce" value="{{ c.key }}">{{ c.label }}</label>{% endfor %}</div></div>
+  </div>
+  <button class="btn btn-primary mt" type="submit">Generate budget</button>
+</form>
+<div class="mt" id="budget-result"></div>
+{% endblock %}
