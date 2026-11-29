@@ -1,4 +1,5 @@
 # SpendWise AI – Intelligent Student Financial Analysis and Management Platform
+<!-- Smart Budging and financial ai -->
 
 One Flask website that combines **Machine Learning** (your notebook's four regression models), **Generative AI**
 (Google Gemini via LangChain) and **RAG** (PDF → chunks → Gemini embeddings → ChromaDB → grounded answers).
@@ -94,6 +95,7 @@ Try RAG: *AI Assistant → Documents* → upload a text-based PDF (a personal-fi
 (document + page + similarity) appear under the answer. Ask something the PDF does not cover and the app tells you nothing relevant was found.
 
 ## 5. Tests
+
 ```powershell
 python -m pytest -q
 ```
@@ -116,6 +118,7 @@ They do **not** call Gemini, so they cannot judge answer quality or the quality 
 * AI answers can be wrong. The app gives educational guidance, not professional financial advice.
 
 ## Troubleshooting
+
 * *"Trained models were not found"* → run `python train_model.py`.
 * *"GOOGLE_API_KEY is not set"* → create `.env` (step 2) and restart `python app.py`.
 * *"model name was not accepted"* → run `python scripts/check_gemini.py` and update `.env`.
